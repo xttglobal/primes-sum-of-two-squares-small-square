@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the paper and this repository."
+title: "Primes of the form p = a² + b² with b ≪ log p: source and computation"
+authors:
+  - given-names: Julius
+    family-names: Chandler
+    affiliation: XTT
+    orcid: "https://orcid.org/0009-0002-4023-0380"
+repository-code: "https://github.com/xttglobal/primes-sum-of-two-squares-small-square"
+license: Apache-2.0
+version: "1.0.0"
+date-released: 2026-12-20
+keywords:
+  - "Gaussian primes"
+  - "primes in sectors"
+  - "Hecke characters"
+  - "complex multiplication"
+  - "binary quadratic forms"

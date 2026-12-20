@@ -1,0 +1,798 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\leanrepo}{\url{https://github.com/xttglobal/primes-sum-of-two-squares-small-square}}
+\hypersetup{pdftitle={Primes of the form p equals a squared plus b squared with b at most C log p},pdfauthor={Julius Chandler}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{computation}[theorem]{Computation}
+\newtheorem*{theoremAx}{Theorem A}
+\newtheorem*{theoremBx}{Theorem B}
+\makeatletter
+\newenvironment{theoremA}{\begin{theoremAx}\phantomsection\def\@currentlabel{A}}{\end{theoremAx}}
+\newenvironment{theoremB}{\begin{theoremBx}\phantomsection\def\@currentlabel{B}}{\end{theoremBx}}
+\makeatother
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\upshape\ttfamily}\Urlmuskip=0mu\relax}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\aaid}{\mathfrak a}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\prim}{\operatorname{prim}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wt}{\widetilde}
+\newcommand{\sg}{\sigma}
+\begin{document}
+\title[Primes with a small square]{Primes of the form $p=a^2+b^2$ with $b\ll\log p$}
+\author{Julius Chandler}
+\address{XTT, Dubai, United Arab Emirates}
+\email{contact@xtt.com}
+\urladdr{https://orcid.org/0009-0002-4023-0380}
+\renewcommand{\urladdrname}{{\itshape ORCID}}
+\thanks{The results and proofs in this paper were produced by AI systems in research directed by the author at~XTT}
+\date{20 December 2026}
+\subjclass[2020]{11N05, 11R44, 11M26, 11R42}
+\keywords{Gaussian primes, primes in sectors, Hecke characters, complex multiplication, binary quadratic forms}
+
+\begin{abstract}
+For some absolute $C>0$ and all sufficiently large $X$, the number
+of primes $p$ in $(X,2X]$ of the form $a^2+b^2$ with $1\le b\le C\log p$
+is of order $\sqrt X$. Ankeny and Kubilius proved infinitude at
+this scale under a Riemann hypothesis for Hecke characters over
+the Gaussian field. We obtain the critical-line assertion for the
+nonzero angular modes of all thirteen imaginary quadratic orders
+of class number one from OpenAI's symmetric-power theorem for
+elliptic curves with complex multiplication. OpenAI's theorem on Dedekind
+zeta functions supplies the constant mode in the nine underlying
+fields. We determine the primitive characters and their finite
+conductors, then use the explicit formula to prove the same count
+for all thirteen principal norm forms. The higher symmetric powers
+used here lie outside OpenAI's Lean formalisation.
+\end{abstract}
+\maketitle
+
+\section{Primes just above squares}
+
+Landau's fourth problem asks whether $a^2+1$ is prime for infinitely many
+integers $a$. Replacing $1$ by a small square $b^2$ leads to the angles of
+Gaussian primes. If $a+ib$ has norm in $(X,2X]$ and argument in an arc of
+length $h$ centred at zero, then $|b|\le\sqrt{2X}\,h/2$. We take $h=A\log
+X/\sqrt X$.
+
+\begin{theoremB}\label{thm:B}
+There is an absolute constant $C>0$ such that, for all sufficiently
+large $X$,
+\[
+ \#\{X<p\le 2X:p\ \text{prime},\ p=a^2+b^2,\ a,b\in\Z,\
+                  1\le b\le C\log p\}\asymp\sqrt X .
+\]
+In particular, infinitely many primes satisfy
+$0<p-\lfloor\sqrt p\rfloor^2\le C^2(\log p)^2$.
+\end{theoremB}
+
+Under a Riemann hypothesis for Hecke characters over $\Q(i)$, Ankeny
+\cite{An} and Kubilius \cite{Ku} proved that infinitely many primes have
+such a representation with $1\le b\ll\log p$ \cite[p.~119]{HL}. In 2001
+Harman and Lewis \cite[Theorem~1]{HL} proved unconditionally by a sieve
+that infinitely many admit $1\le b<p^{0.119}$. Theorem~\ref{thm:B} leaves
+open the case of a prescribed $b$, including $b=1$.
+
+Theorem~\ref{thm:A} in Section~\ref{sec:input} supplies the analytic input to Theorem~\ref{thm:B}. For $E:y^2=x^3-x$ and $m\ge1$, the unitary
+$L$-function $L(\operatorname{Sym}^{4m}E,s+2m)$ contains $L(s,\lambda^m)$,
+where $\lambda((\alpha))=(\alpha/|\alpha|)^4$. These are the positive
+Fourier modes modulo a quarter turn. The constant mode comes from
+$\zeta_{\Q(i)}$. Even the first positive mode requires OpenAI's written
+theorem \cite[Theorem~11.17]{SP} for $n=4$. The Lean formalisation covers
+$n=1$ in this family.
+
+Theorem~\ref{thm:A} gives the corresponding factors for all nine fields.
+Section~\ref{sec:orders} determines the conductors, including the extra
+modes in the three orders with fewer units than the maximal order.
+Lemma~\ref{lem:prime} gives a prime sum uniform in the frequency.
+
+\section{The angular factors}\label{sec:input}
+
+Fix an embedding $K\hookrightarrow\mathbb C$ of an imaginary quadratic
+field and write $N$ for the absolute norm. The units of $\OO_K$ are the
+$w_K$th roots of unity, with $w_K=4$ for $\Q(i)$, $6$ for $\Q(\sqrt{-3})$
+and $2$ otherwise. For $K$ of class number one this makes the following
+definition independent of the generator.
+\[
+ \lambda_K((\alpha))=(\alpha/|\alpha|)^{w_K}.
+\]
+Let $E/\Q$ be an elliptic curve with complex multiplication (CM) by an order in $K$. Of the two
+conjugate Hecke characters attached to $E/K$, choose $\psi_E$ of type one
+for our embedding. Thus $\psi_E((\alpha))=\alpha$ when
+$\alpha\equiv1\bmod\mathfrak f_{\psi_E}$. Put $\chi_E=\psi_E/N^{1/2}$. In
+$L$-functions we always take the primitive character associated to a
+power, restoring any Euler factors lost at the original modulus.
+
+\begin{theoremA}\label{thm:A}
+For every such $E$ and $j\in\Z$, the nontrivial zeros of $L(s,\chi_E^j)$
+lie on $\Re s=1/2$. In each of the nine imaginary quadratic fields of
+class number one, the same holds for $L(s,\lambda_K^m)$ with $m\in\Z$.
+Every $\lambda_K^m$ has finite conductor one. For nonzero exponents the
+assertion in both cases holds for every zero of the completed function.
+\end{theoremA}
+
+\begin{proof}
+Write $\Lambda_n(s)$ for the unitary completion of
+$\operatorname{Sym}^n E$, and $\Lambda_0(s)$ for completed
+Riemann zeta with both poles retained. Thus the arithmetic variable
+in \cite[Definition~1.2, Theorem~1.3]{SP} is $s+n/2$.
+Since $E$ has CM, \cite[Theorem 11.17, p.~976]{SP} states that
+for $n\ge1$ the function
+\[
+ F_n(s)=\begin{cases}
+ \Lambda_n(s)/\Lambda_0(s),&4\mid n,\\
+ \Lambda_n(s),&4\nmid n
+ \end{cases}
+\]
+is entire and all its zeros lie on $\Re s=1/2$.
+
+If $E(\mathbb C)=\mathbb C/\aaid$ has CM by the order of conductor $f$,
+then $\OO_K\aaid/\aaid=\sum_{\beta\in\OO_K}(f\beta)E[f]$ is Galois stable
+\cite[p.~976]{SP}. The resulting rational isogeny to a curve with maximal
+CM identifies the rational Tate modules, hence also the pair of characters
+on restriction to $G_K=\operatorname{Gal}(\overline{\Q}/K)$. In unitary
+normalisation the corresponding Hecke characters are $\chi_E,\chi_E^{-1}$,
+with the first selected by our embedding. The CM parameter over $\Q$ is
+induced from $\chi_E$. In degree $n$, the monomials of bidegrees
+$(n-k,k)$ and $(k,n-k)$ for $k<n/2$ therefore give the induction
+of $\chi_E^{n-2k}$. When $n$ is even, an element interchanging
+the lines has off-diagonal entries with product $-1$ by the
+determinant-one normalisation. It acts on the middle monomial by
+$(-1)^{n/2}$. The middle character is thus $\varepsilon_K^{n/2}$,
+where $\varepsilon_K$ is the quadratic character of $K$.
+
+At every finite prime we take the symmetric power of the full local
+parameter before taking inertia invariants \cite[Definition 1.2,
+pp.~976--977]{SP}. CM curves have potentially good reduction, so the
+monodromy operator vanishes. Conductor exponents add under this direct
+sum. For
+$j=n-2k>0$ and $\xi=\prim(\chi_E^j)$ the conductor-discriminant
+formula gives the induced conductor $|d_K|N\mathfrak f_\xi$.
+Here $d_K$ is the field discriminant and $\mathfrak f_\xi$ the
+finite conductor. Write
+\[
+ \Lambda_K(s,\xi)=(|d_K|N\mathfrak f_\xi)^{s/2}
+ \Gamma_{\mathbb C}(s+j/2)L(s,\xi),\qquad
+ \Gamma_{\mathbb C}(u)=2(2\pi)^{-u}\Gamma(u).
+\]
+Put $\Gamma_{\R}(s)=\pi^{-s/2}\Gamma(s/2)$. The middle factor for
+$n\equiv2\bmod4$ is
+\[
+ \Lambda(s,\varepsilon_K)=|d_K|^{s/2}\Gamma_{\R}(s+1)L(s,\varepsilon_K),
+\]
+since $\varepsilon_K$ is odd. For $4\mid n$ the middle factor is exactly
+$\Lambda_0(s)$. Thus
+\begin{equation}\label{eq:prod}
+ F_n(s)=
+ \prod_{0\le k<n/2}\Lambda_K(s,\prim(\chi_E^{n-2k}))
+ \times\begin{cases}
+ \Lambda(s,\varepsilon_K),&n\equiv2\pmod4,\\
+ 1,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+For instance, $F_4$ has just the factors of exponents $4$ and $2$. Each
+$\Lambda_K$ in \eqref{eq:prod} is entire by Hecke theory, since $n-2k>0$.
+The quadratic completion is also entire. Hence no pole cancels a zero of
+the $k=0$ factor. Take $n=j$ for $j>0$ and conjugate for $j<0$.
+
+For $j=0$ the primitive $L$-function is $\zeta_K$. Its open-strip
+assertion is \cite[Theorem~1.1]{ERH}, formalised in Lean and quoted in
+\cite[Lemma~3.20]{SP}. Alternatively,
+$\zeta_K(s)=\zeta(s)L(s,\varepsilon_K)$ reduces this case to Dirichlet
+GRH, proved in Lean by Alp\"oge with Anthropic's Claude \cite{Al}, with a
+shorter proof by Sernau and collaborators \cite{Se}. The joint
+verification \cite{FRO} covers $\zeta$ alone.
+
+For the order $\OO_f$ of conductor $f$, complex multiplication gives
+$[\Q(j(\OO_f)):\Q]=h(f^2d_K)$. Thus an order of class number one
+has rational $j$-invariant and admits a CM curve over $\Q$.
+The action on a rational invariant differential embeds its endomorphism
+ring equivariantly into $K$, so $G_K$ fixes every endomorphism.
+
+Take such an $E$ for the maximal order. By \cite[Proposition~4.1(i)]{RS}
+with $F=K$, at every good prime $\pp$ the value $\psi_E(\pp)$
+generates $N_{K/K}\pp=\pp$. Divide by $\sqrt{N\pp}$ and raise to $w_Km$.
+We obtain
+\[
+ \prim(\chi_E^{w_K m})=\lambda_K^m.
+\]
+Indeed $\lambda_K$ has trivial finite part and conductor $(1)$.
+The two sides have the same infinity type, so their quotient is a ray
+class character trivial outside finitely many primes. Every ray class
+has a representative avoiding those primes, hence the quotient is trivial.
+\end{proof}
+
+\subsection*{The Gaussian conductor}
+For $E_0:y^2=x^3-x$ put $\varpi=1+i$ and $\chi_0=\chi_{E_0}$.
+By \cite[Theorem~5.6 with $a=1$]{RS}, $\psi_{E_0}$ selects the generator
+congruent to $1\bmod\varpi^3$ at every odd prime. The four units represent
+the four invertible residue classes, so this rule gives a unique generator
+of each odd ideal and is multiplicative. Thus the conductor divides
+$(\varpi^3)$. If it divided $(\varpi^2)$, the type-one rule at
+$-1\equiv1\bmod\varpi^2$ would give $1=\psi_{E_0}((-1))=-1$. Hence the
+conductor is $(\varpi^3)$. The primitive character associated to
+$\chi_0^4$ is $\lambda$. Since $\lambda((\varpi))=-1$, its Euler factor at
+$2$ is $(1+2^{-s})^{-1}$. Theorem~\ref{thm:B} uses just $\lambda^m$ for
+$m\ne0$ and $\zeta_{\Q(i)}$ for $m=0$, with no additional finite-order
+twist.
+
+\section{Generators in the thirteen orders}\label{sec:orders}
+
+Let $D=f^2d_K$ be the discriminant of $\OO_f=\Z+f\OO_K$, where
+$d_K$ is the field discriminant. Write $w_f=|\OO_f^\times|$.
+Use the basis $1,\omega_D$ with
+\[
+ \omega_D=\begin{cases}
+ \sqrt D/2,&D\text{ even},\\
+ (1+\sqrt D)/2,&D\text{ odd},
+ \end{cases}
+ \qquad Q_D(x,y)=|x+y\omega_D|^2 ,
+\]
+taking the positive imaginary square root. The discriminants are those of
+\cite[\S8.1]{KK}. In each row the values of $c$ correspond in order to the
+listed values of $-D$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$f$ & $-D$ & $Q_D(x,y)$\\
+\midrule
+1 & $4,8$ & $x^2+cy^2$, \quad $c=1,2$\\
+1 & $3,7,11,19,43,67,163$ & $x^2+xy+cy^2$, \quad $c=1,2,3,5,11,17,41$\\
+2 & $12,16,28$ & $x^2+cy^2$, \quad $c=3,4,7$\\
+3 & $27$ & $x^2+xy+7y^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}\label{thm:forms}
+There is an absolute $C>0$ such that for every $D$ in the table and all
+sufficiently large $X$, the number of primes $p\in(X,2X]$ represented by
+$Q_D(x,y)$ with $x,y\in\Z$ and $1\le|y|\le C\log p$ is $\asymp\sqrt X$.
+\end{theorem}
+
+Fix $D$ in the table and put $r=w_K/w_f$. For each nonzero integral
+$\OO_K$-ideal $\aaid$ prime to $f$, choose $\alpha\in\OO_f$ with
+$\aaid=\alpha\OO_K$. Define
+\[
+  \theta_{\aaid}=\arg\alpha\bmod L,\qquad
+  L=2\pi/w_f,\qquad
+  \eta_D(\aaid)=\e^{iw_f\theta_{\aaid}} .
+\]
+Thus for $f=1$ we have $\eta_D=\lambda_K$.
+
+\begin{lemma}\label{lem:order}
+The angle is well defined and additive on products. For $m\in\Z$ and
+$E/\Q$ with CM by $\OO_f$, the primitive character associated to
+$\eta_D^m$ is $\prim(\chi_E^{w_fm})$. Its finite conductor is $(1)$ if
+$r\mid m$ and $(f)$ otherwise. For $f>1$ the unit indices are as follows.
+\[
+\begin{array}{c|rrrr}
+ -D &12&16&28&27\\ \hline
+ r &3&2&1&3
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+For $f>1$ reduce the units of $\OO_K$ into
+\[
+ G_f=(\OO_K/f\OO_K)^\times/(\Z/f\Z)^\times .
+\]
+The kernel is $\OO_f^\times$, since inverses of units are their conjugates.
+For $-D=12,16,28,27$ respectively, reducing the minimal polynomial of
+$\omega_{d_K}$ gives the rings $\OO_K/f\OO_K$
+\[
+ \mathbb F_4,\quad \mathbb F_2[t]/(t^2),\quad
+ \mathbb F_2\times\mathbb F_2,\quad \mathbb F_3[t]/(t^2).
+\]
+Dividing their unit counts $3,2,1,6$ by the scalar counts $1,1,1,2$
+gives $|G_f|=r$ in each case. Thus the unit map is onto.
+
+Since $K$ has class number one, write $\aaid=\beta\OO_K$. For $f>1$ choose
+a unit $u$ with $[u]=[\beta]^{-1}$ in $G_f$. Then $\alpha=u\beta$ is
+congruent to a scalar unit modulo $f$. Two such generators differ by a
+unit of $\OO_f$, and multiplication preserves the scalar condition. For
+$f=1$ there is no congruence condition.
+
+At good primes $\pp\nmid f$, \cite[Proposition 4.1(i),(iii)]{RS} over $K$
+supplies such a generator $\psi_E(\pp)\in\OO_f$. Dividing by $\sqrt{N\pp}$
+and raising to $w_fm$ kills the unit ambiguity and gives $\eta_D^m(\pp)$.
+The primitive characters therefore agree as in Theorem~\ref{thm:A}. For
+$f>1$ and $(\beta,f)=1$,
+  \[
+  \eta_D^m((\beta))=u^{w_fm}(\beta/|\beta|)^{w_fm},\qquad
+[u]=[\beta]^{-1}.
+  \]
+For $m=1$ the finite multiplier is faithful on $G_f$, since the kernel
+of $u\mapsto u^{w_f}$ on $\OO_K^\times$ is $\OO_f^\times$. Its $m$th power
+is trivial exactly when $r\mid m$. In the inert case $(f)$ is prime. In
+either ramified case the only intermediate modulus is the prime above $f$.
+All its residue units are scalar, so a character trivial on scalars can
+descend to it only if trivial. In the split case $r=1$.
+\end{proof}
+
+For $r\mid m$ the primitive character is $\lambda_K^{m/r}$.
+Thus $x^2+7y^2$ needs only maximal-order modes, whereas the odd
+harmonics for $x^2+4y^2$ have conductor $(2)$.
+
+\section{A uniform prime sum}\label{sec:explicit}
+
+Write $\xi_m=\prim(\eta_D^m)$ and $\delta_m=\mathbf 1_{m=0}$.
+For $W\in C_c^\infty(0,\infty)$ set
+$\wt W(s)=\int_0^\infty W(u)u^{s-1}\dd u$.
+A star on a prime-ideal sum restricts it to degree-one primes
+away from $fd_K$. For $D=-4$ we have $\xi_m=\lambda^m$ and omit
+only the prime above $2$ among degree-one primes. All constants
+are uniform over the table.
+
+\begin{lemma}\label{lem:prime}
+For $X\ge2$ and every integer $m$,
+\begin{equation}\label{eq:prime}
+ \sum_{\pp}^{*}(\log N\pp)\,\e^{i w_f m\theta_\pp} W(N\pp/X)
+ =\delta_m X\wt W(1)+O_W\bigl(\sqrt X\log(2+|m|)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Completion and reflection.}
+Put $a=w_f|m|/2$ and write the conductor as $(c)$, so $c=1$ or
+$f$ by Lemma~\ref{lem:order}. Set $Q=|d_K|c^2\le |D|\le163$. For $\Re s>1$
+define
+\[
+ L_m(s)=\prod_{\pp\nmid(c)}
+  (1-\xi_m(\pp)(N\pp)^{-s})^{-1},\qquad
+ H_m(s)=[s(s-1)]^{\delta_m}Q^{s/2}\Gamma_{\mathbb C}(s+a)L_m(s).
+\]
+Conjugation of ideals interchanges $\xi_m$ and $\xi_{-m}$. Thus
+$L_{-m}=L_m$ and their Dirichlet coefficients are real. It suffices to
+derive the functional equation for $m\ge0$.
+
+For $0\ne\alpha\in\OO_K$ prime to $(c)$, write
+$\xi_m((\alpha))=\nu(\alpha)(\alpha/|\alpha|)^{2a}$,
+where $\nu$ is primitive modulo $c$ and trivial on scalar units.
+Extend $\nu$ by zero on nonunits, taking $\nu\equiv1$ for $c=1$.
+Put $\Delta=\sqrt{|d_K|}/2$, the area of a fundamental cell of
+$\OO_K$, and $R=c\Delta=\sqrt Q/2$. Consider
+\[
+ T(t)=\sum_{\alpha\in\OO_K}\nu(\alpha)
+  (\alpha/\sqrt R)^{2a}\exp(-\pi t|\alpha|^2/R),
+\]
+with constant polynomial $1$ for $a=0$. The term at $\alpha=0$ is
+$\delta_m$. For $\alpha\ne0$ prime to $(c)$, integration against
+$t^{s+a}\,dt/t$ gives
+\[
+\nu(\alpha)(\alpha/\sqrt R)^{2a}
+\left(\frac{R}{\pi|\alpha|^2}\right)^{s+a}\Gamma(s+a)
+=R^s\pi^{-s-a}\Gamma(s+a)\xi_m((\alpha))|\alpha|^{-2s}.
+\]
+Each integral ideal prime to $(c)$ has $w_K$ generators. Since $R=\sqrt
+Q/2$, summation for $\Re s>1$ gives
+\[
+ \int_0^\infty (T(t)-\delta_m)t^{s+a}\frac{\dd t}{t}
+       =2^{a-1}w_K Q^{s/2}\Gamma_{\mathbb C}(s+a)L_m(s).
+\]
+
+For $\langle z,u\rangle=\Re(z\bar u)$ and $\omega=\omega_{d_K}$,
+\[
+ \langle x+y\omega,i(u+v\omega)\rangle=\Delta(yu-xv).
+\]
+Hence $c\OO_K/\sqrt R$ has dual $i\OO_K/\sqrt R$ and covolume $c$.
+With Fourier kernel $\exp(-2\pi i\langle z,u\rangle)$, the
+transform of $z^{2a}\exp(-\pi t|z|^2)$ is
+$t^{-1-2a}(-iu)^{2a}\exp(-\pi|u|^2/t)$, by differentiation.
+Evaluating at $i\beta/\sqrt R$ recovers the original polynomial.
+Poisson summation on residue classes gives the finite multiplier
+\[
+ B(\beta)=\frac1c\sum_{v\bmod c\OO_K}\nu(v)
+        \exp(2\pi i\langle v,i\beta\rangle/R).
+\]
+If $c=1$, then $B(\beta)=1$. Otherwise $\langle v,i\beta\rangle=\langle
+v\bar\beta,i\rangle$. For invertible $\beta$, replacing $v$ by
+$v/\bar\beta$ modulo $(c)$ gives
+$B(\beta)=B(1)\nu(\bar\beta)^{-1}=B(1)\nu(\beta)$, since $N\beta$ is a
+scalar unit. If $\pp$ divides both $(\beta)$ and $(c)$,
+primitivity makes $\nu$ nontrivial
+on the kernel of reduction of units modulo $(c)/\bar{\pp}$. Choose $b$ in
+this kernel with $\nu(b)\ne1$. Then $(b-1)\bar\beta\in(c)$, so
+multiplication by $b$ fixes the exponential and forces $B(\beta)=0$.
+
+Thus $T(t)=B(1)t^{-1-2a}T(1/t)$. For $m=0$ we have $T(t)\to1$ as
+$t\to\infty$. For $m>0$ its Mellin transform is nonzero for real $s>1$.
+Hence $T$ is not identically zero. Applying the transformation twice
+gives $B(1)^2=1$, with $B(1)=1$ for $m=0$. Splitting at one gives
+\[
+\int_1^\infty (T(t)-\delta_m)
+   \bigl(t^{s+a}+B(1)t^{1-s+a}\bigr)\frac{\dd t}{t}
+      +\delta_m\left(\frac1{s-1}-\frac1s\right)
+\]
+as the continuation of the Mellin integral. Exponential decay bounds the
+integral over $[1,\infty)$ on $|s|\le U$ by $\exp(O_m((U+1)\log(U+2)))$.
+Hence $H_m$ is entire of order at most one and satisfies
+$H_m(s)=B(1)H_m(1-s)$.
+
+\emph{Counting zeros.} For $m\ne0$, Theorem~\ref{thm:A} and
+Lemma~\ref{lem:order} put every zero of $H_m$ on the critical line. For
+$m=0$, Theorem~\ref{thm:A} covers the open strip. The Euler product and
+reflection exclude zeros outside the closed strip. To check its edges, for
+$\sigma>1$ use $3+4\cos v+\cos 2v\ge0$ in the Euler product to obtain
+\[
+ |\zeta_K(\sg)^3\zeta_K(\sg+it)^4\zeta_K(\sg+2it)|\ge1 .
+\]
+A zero at $1+it$ with $t\ne0$ would force the left side to tend
+to zero as $\sg\downarrow1$. The simple poles of completed $\zeta_K$ at
+$0,1$ cancel the two polynomial zeros exactly. Reflection handles the line
+$\Re s=0$. Write the zeros as $\rho=1/2+i\gamma$, with multiplicity.
+
+Subtract the Hadamard logarithmic derivative at $-1+it$ from that at
+$2+it$. For each $m$ this cancels the constant and the $1/\rho$ terms,
+leaving an absolutely convergent sum. Reflection and reality give
+$(H_m'/H_m)(-1+it)=-\overline{(H_m'/H_m)(2+it)}$. Hence
+\begin{equation}\label{eq:zeros}
+ \sum_\rho\frac{3}{9/4+(t-\gamma)^2}
+ =2\Re\frac{H_m'}{H_m}(2+it)\ll\log(2+|m|+|t|).
+\end{equation}
+Each zero with $|t-\gamma|\le1$ contributes at least $12/13$.
+For $\sigma>1$, summing the residue degrees over each rational prime gives
+\[
+|L'_m/L_m(\sigma+it)|\le -2\zeta'(\sigma)/\zeta(\sigma).
+\]
+On $\sigma=2$ the polynomial and conductor terms are bounded uniformly.
+Since $0\le a\le3|m|$, Stirling's formula bounds the gamma derivative by
+$O(\log(2+|m|+|t|))$.
+
+\emph{Contour shift.} Let $\Lambda(\pp^j)=\log N\pp$ for $j\ge1$ and put
+$\Lambda(\aaid)=0$ otherwise. Extend the primitive character by
+zero at ideals meeting its conductor. Mellin inversion gives
+\[
+ \sum_{\aaid}\Lambda(\aaid)\xi_m(\aaid)W(N\aaid/X)
+ =\frac1{2\pi i}\int_{(2)}
+       -\frac{L_m'}{L_m}(s)\wt W(s)X^s\dd s .
+\]
+Move the line to $\Re s=-1/4$. On this line the functional
+equation, Stirling's formula and absolute convergence at $5/4$
+give $L_m^{\prime}/L_m\ll\log(2+|m|+|t|)$. Both $a-1/4$ and $a+5/4$ stay
+clear of the gamma poles.
+
+Put $M=2+|m|+|T|$. By \eqref{eq:zeros} there are $O(\log M)$ ordinates in
+$[T-1,T+2]$. For sufficiently small absolute $c_0>0$, their $c_0/\log M$
+neighbourhoods cannot cover $[T,T+1]$. Choose a remaining height $t$ for
+each large positive or negative $T$.
+
+Subtract the Hadamard logarithmic derivative at $2+it$ from that at
+$\sg+it$, $-1/4\le\sg\le2$. For $|\gamma-t|>1$ each difference is
+$O(|\gamma-t|^{-2})$, so the sum is $O(\log M)$ by \eqref{eq:zeros}.
+The remaining $O(\log M)$ terms cost $O(\log^2 M)$ in all.
+The gamma derivatives cost $O(\log M)$ at these heights. For fixed $X,m$,
+rapid decay of $\wt W$ by integration by parts in $\log u$ makes both
+horizontal integrals tend to zero. There is no residue at zero. For
+$m\ne0$, $H_m(0)\ne0$ and $a\ge1$, so $L_m(0)\ne0$. For $m=0$ the gamma
+pole accounts for the entire simple pole of the completion at zero. The
+sum is therefore
+\[
+ \delta_m X\wt W(1)-\sum_{\rho}X^\rho\wt W(\rho)
+       +O_W\bigl(X^{-1/4}\log(2+|m|)\bigr).
+\]
+Both the integral on the new line and the zero sum, after removing
+$X^{-1/4}$ and $\sqrt X$ respectively, are bounded by a constant depending
+on $W$ times
+  \[
+  \sum_{j\in\Z}\frac{\log(2+|m|+|j|)}{(1+|j|)^3}\ll\log(2+|m|),
+  \]
+by rapid decay and \eqref{eq:zeros}.
+
+\emph{Passage to degree one.}
+Choose $C_W\ge1$ with $\operatorname{supp}W\subset(0,C_W]$ and put
+$Y=C_WX$. Write $\vartheta(u)=\sum_{q\le u}\log q$ over rational primes.
+Since the residue degrees
+above each $q$ sum to at most two, Chebyshev's bound gives
+\[
+ \sum_{N\pp\le u}\log N\pp\le 2\vartheta(u)\ll u.
+\]
+Separating the squares from the higher powers, we obtain
+\[
+ \sum_{j\ge2}\ \sum_{(N\pp)^j\le Y}\log N\pp
+ \ll \sqrt Y+\sum_{3\le j\le\log Y/\log 2}Y^{1/j}
+ \ll \sqrt Y+Y^{1/3}\log Y\ll\sqrt Y .
+\]
+For $q$ inert and $q\nmid f$, $(q)$ has angle zero and norm $q^2$. The
+total log weight of all inert primes up to $Y$ is at most
+$2\vartheta(\sqrt Y)$.
+Since $|\xi_m|\le1$, both omissions cost $O_W(\sqrt X)$
+uniformly in $m$. Removing the finitely many primes above $fd_K$
+now gives \eqref{eq:prime}.
+\end{proof}
+
+\section{From sectors to small coordinates}\label{sec:sectors}
+
+For $g\in C_c^\infty(\R)$ and $0<h\le L$ put
+\[
+ G_{t,h}(\theta)=\sum_{\ell\in\Z}g((\theta-t+\ell L)/h).
+\]
+Its Fourier coefficients at frequency $w_f m$ satisfy
+\[
+ c_m=\frac hL\e^{-i w_f m t}\int_{\R}g(v)\e^{-i w_f m h v}\dd v,
+ \qquad |c_m|\ll_{g,B}h(1+|m|h)^{-B}.
+\]
+Integration by parts gives the bound for any $B>0$. The frequencies
+$|m|\le1/h$ contribute $O_g(\log(2+1/h))$ to the weighted sum below. For
+$j\ge0$, the block $2^j<|m|h\le2^{j+1}$ contributes
+$O_{g,B}(2^{j(1-B)}(\log(2+1/h)+j+1))$. Thus for $B>1$
+\[
+ \sum_m |c_m|\log(2+|m|)\ll_g\log(2+1/h),
+\]
+and applying Lemma~\ref{lem:prime} term by term yields
+\begin{align}
+ S(t,h)&=\sum_\pp^*(\log N\pp) W(N\pp/X)G_{t,h}(\theta_\pp)
+ \notag\\
+ &=\frac{hX}{L}\left(\int_0^\infty W(u)\dd u\right)
+             \left(\int_\R g(v)\dd v\right)
+       +O_{W,g}\bigl(\sqrt X\log(2+1/h)\bigr).
+ \label{eq:sector}
+\end{align}
+
+\begin{proposition}\label{prop:arc}
+Let $\pi_D(I;X)$ count degree-one prime ideals $\pp\nmid fd_K$ with
+$N\pp\in(X,2X]$ and angle in an arc $I\subset\R/L\Z$ of length $h$. There
+are absolute constants $A>0$ and $X_0\ge2$ such that for $X\ge X_0$,
+\[
+ \pi_D(I;X)\asymp hX/\log X\qquad
+       (A\log X/\sqrt X\le h\le L)
+\]
+uniformly in $D$, $h$ and the centre of $I$.
+\end{proposition}
+
+\begin{proof}
+Let $t$ be the midpoint of $I$. For the lower bound choose
+nonnegative smooth minorants $W,g$ of the indicators of $(1,2)$
+and $(-1/2,1/2)$ with positive integrals. For the upper bound
+use smooth nonnegative majorants of the closed intervals, with
+$W$ supported in $(1/2,3)$. Periodisation preserves the lower bound
+because $h\le L$, and the nonnegative majorant may overlap its translates.
+Fix all four functions. Each main term in \eqref{eq:sector} is comparable
+to $hX$. For $A\ge1$ and $h\ge A\log X/\sqrt X$, both relative errors are
+\[
+ \ll \frac{\log(2+1/h)}{h\sqrt X}\ll\frac1A.
+\]
+Choose $A$ so both are at most $1/2$, then $X_0$ so the range is nonempty
+for every $D$. On the block $\log N\pp\asymp\log X$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:forms} and Theorem~\ref{thm:B}]
+Take $I$ centred at zero with length $h=A\log X/\sqrt X$.
+A counted prime ideal has a generator $\alpha=x+y\omega_D$ with
+$|\arg\alpha|\le h/2$, by multiplication by an order unit.
+Writing $v_D=\Im\omega_D=\sqrt{|D|}/2$, we have
+\[
+       |y|v_D=|\Im\alpha|\le\sqrt{2X}\,h/2 .
+\]
+Here $y\ne0$ since $N\alpha=p$ is prime. At most two ideals lie
+above each $p$. This proves the lower bound with
+$C=A/(\sqrt2\min_D v_D)$.
+
+Conversely, let $p=Q_D(x,y)$ satisfy the coordinate bound and put
+$\alpha=x+y\omega_D$. The ideal $\alpha\OO_K$ has norm $p$, so it is a
+degree-one prime. For large $X$, $p>X$ implies $p\nmid f d_K$ for every
+$D$ in the table. Choose the sign of $\alpha$ so that $\Re\alpha\ge0$.
+Then
+\[
+|\sin\arg\alpha|\le v_D C\log(2X)/\sqrt X.
+\]
+Since $\arcsin u\le2u$ for small $u\ge0$ and the $v_D$ are bounded, one
+fixed $A'\ge A$ suffices to put all these angles in the arc of length
+$A'\log X/\sqrt X$ about zero. Distinct $p$ give distinct ideals by norm.
+Proposition~\ref{prop:arc} gives the upper bound.
+
+For $D=-4$, put $a=|x|$, $b=|y|$. Since $a\sim\sqrt p$, for large $p$ we
+have $0<b^2\le C^2\log^2p<2a+1$. Thus $a^2<p<(a+1)^2$, which proves
+Theorem~\ref{thm:B}.
+\end{proof}
+
+\section{Gaussian prime angles}\label{sec:gauss}
+
+We use half-open arcs. Prime ideals have angles modulo $L=\pi/2$. On the
+full circle we count all four associates of each Gaussian prime.
+
+\begin{corollary}\label{cor:gauss}
+For fixed $\varepsilon>0$ and uniformly over arcs $I$ of length $h\ge
+X^{-1/2+\varepsilon}$ modulo $\pi/2$,
+\begin{equation}\label{eq:hecke}
+ \#\{\pp:N\pp\le X,\ \theta_\pp\in I\}
+             \sim \frac{2h}{\pi}\Li(X),\qquad
+ \Li(X)=\int_2^X\frac{\dd u}{\log u}.
+\end{equation}
+The same asymptotic counts Gaussian prime elements of norm at most $X$ in
+any sector of opening $h\ge X^{-1/2+\varepsilon}$ on the full circle.
+
+Every sector of opening $0<h\le1$ contains a Gaussian prime of norm $\ll h^{-2}\log^2(2/h)$. For some absolute $B>0$ and all large $X$,
+the arguments of Gaussian primes of norm at most $X$ meet every arc of
+length $B\log X/\sqrt X$.
+
+For some absolute $C'>0$ and all sufficiently large $X$ there are
+$\asymp\sqrt X$ primes $X<p\le2X$ with $p=a^2+b^2$,
+$a,b\in\Z_{>0}$ and $|a-b|\le C'\log p$.
+\end{corollary}
+
+\begin{proof}
+Fix $0<\delta<1$. Choose the four smooth bounds as in
+Proposition~\ref{prop:arc}, now with each integral within $\delta$ of 1.
+Formula \eqref{eq:sector} holds for every $0<h\le L$, so on every block
+$(Y,2Y]$ with $Y\ge2$ the log-weighted starred count in $I$ is
+\[
+ \frac{hY}{L}(1+O(\delta))
+       +O_\delta\bigl(\sqrt Y\log(2+1/h)\bigr).
+\]
+Sum over $Y=X/2,X/4,\ldots$ while $Y\ge2$. The remaining norms are below $4$ and contribute $O(1)$. Inert and ramified primes
+contribute $O(\sqrt X)$. Thus the log-weighted count for all prime ideals
+is
+\[
+\frac{hX}{L}+O(\delta hX)+O_\delta\bigl(\sqrt X\log(2+1/h)+1\bigr).
+\]
+Relative to $hX$, the last term is $O_\delta(X^{-\varepsilon}\log X)$. Let
+$X\to\infty$ and then $\delta\downarrow0$. To remove the logarithms, put
+$Z=X/\log^2 X$ and sum the same bounds up to $Z$ with a fixed majorant.
+\[
+ \sum_{\substack{N\pp\le Z\\\theta_\pp\in I}}\log N\pp
+ \ll hZ+\sqrt Z\log(2+1/h)+1=o(hX/\log X).
+\]
+Since $\log N\pp\ge\log 2$, the number of primes up to $Z$ in the arc is
+$o(hX/\log X)$. Above $Z$ the weights are $\log X+O(\log\log X)$. This
+proves \eqref{eq:hecke} since $\Li(X)\sim X/\log X$. For Hecke's
+fixed-sector theorem and the GRH range for shrinking arcs, see \cite[p.~2,
+(1.1) and the next paragraph]{RW}.
+
+Split a full-circle arc into quarter turns and a remainder of length
+$r<\pi/2$. Each quarter turn contributes one generator per prime ideal.
+For $r\ge X^{-1/2+\varepsilon/2}$ apply \eqref{eq:hecke} to the projected
+remainder with $\varepsilon/2$. Otherwise enlarge it to that length. Its
+count is $O(X^{-1/2+\varepsilon/2}\Li(X))=o(h\Li(X))$.
+
+Take $Y=B_0h^{-2}\log^2(2/h)$. Since $\log Y\ll(1+\log B_0)\log(2/h)$, one
+absolute $B_0$ makes $Y\ge X_0$ and $A\log Y/\sqrt Y\le h$ for all
+$0<h\le1$. Apply Proposition~\ref{prop:arc} to the projected arc and
+choose the associate in the original sector. Its norm lies in $(Y,2Y]$.
+For full covering up to $X$, apply the proposition at $X/2$ with $B=\sqrt2
+A$.
+
+Finally, for $0<\theta=\arg(a+ib)<\pi/2$,
+\[
+       |a-b|=\sqrt{2p}\,|\sin(\theta-\pi/4)|.
+\]
+Take $C^{\prime}=A$. For $h=A\log X/\sqrt X$, the arc of length $h$ about
+$\pi/4$ gives positive $a,b$ and $|a-b|\le\sqrt{2p}\,h/2\le A\log p$.
+Proposition~\ref{prop:arc} gives the lower bound since at most two ideals
+lie above $p$. Conversely, $|\sin u|\ge2|u|/\pi$ for $|u|\le\pi/4$
+confines all admissible angles to an arc of length $O_A(\log X/\sqrt X)$
+about $\pi/4$. Enlarge it if necessary and apply
+Proposition~\ref{prop:arc} again.
+\end{proof}
+
+\subsection*{Almost all arcs}
+Under GRH, Rudnick and Waxman \cite[\S4.1, Theorems 1.1 and 3.2, Corollary
+4.6]{RW} obtain a variance bound and a result for almost all arcs at scale
+$h\asymp1/K$ using
+$\Xi_k((\alpha))=(\alpha/\bar\alpha)^{2k}=\lambda^k((\alpha))$.
+Parzanchevski and Sarnak \cite[\S3]{PS} study full-circle covering under
+the same hypothesis. Summing over four associates leaves only frequencies
+divisible by four. Their set $S_X$ of prime elements of norm at most $X$
+has size $\sim4X/\log X$. Thus their condition $h|S_X|/\log X\to\infty$
+for almost all arcs becomes $hX/\log^2 X\to\infty$. Their stated covering
+length $O(\log X/\sqrt{|S_X|})$ is $O((\log X)^{3/2}/\sqrt X)$. We prove
+the variance bound directly for \eqref{eq:sector}.
+
+\begin{corollary}\label{cor:var}
+For $0<h\le1$ and $W,g$ as in \eqref{eq:sector}, use normalised
+measure $\dd t/L$ on the quarter circle. Then
+\[
+ \operatorname{Var}_t S(t,h)=\mathbb E_t|S-\mathbb E_t S|^2\ll_{W,g} Xh\log^2(2/h).
+\]
+The same bound holds if we sum over all prime ideals, or over all ideals
+with weight $\Lambda(\aaid)$ and angle $\theta_{\aaid}$. If $hX/\log^2
+X\to\infty$, the proportion of empty arcs tends to zero on both circles,
+where an arc is empty if it contains no angle of a prime of norm at most
+$X$.
+For arcs of length $1/K$ and norm bound $K(\log K)^2\log\log K$
+the exceptional proportion is $O(1/\log\log K)$ as $K\to\infty$.
+\end{corollary}
+
+\begin{proof}
+Put $U_m=\sum_{\pp}^{*}(\log N\pp)W(N\pp/X)\e^{4im\theta_{\pp}}$, and
+define $U_m$ analogously for the other two sums. For $m\ne0$ the proof of
+Lemma~\ref{lem:prime} gives $U_m\ll_W\sqrt X\log(2+|m|)$ in all three
+cases. The mean is $c_0 U_0$. Since $c_m(t)=c_m(0)\e^{-4imt}$, Parseval
+gives
+\[
+ \sum_{m\ne0}|c_m|^2|U_m|^2
+ \ll_{W,g} Xh^2\sum_{m\ne0}(1+|m|h)^{-4}\log^2(2+|m|)
+                  \ll Xh\log^2(2/h).
+\]
+
+To bound the proportion of empty arcs, take nonzero nonnegative $W,g$ supported in $(1/2,1)$ and
+$(-1/2,1/2)$, respectively. By \eqref{eq:prime} the starred sum has mean
+$\asymp hX$. It vanishes on empty arcs, so Chebyshev's inequality bounds
+their proportion by $O(\log^2(2/h)/(hX))$. This tends to zero under the
+stated hypothesis, which implies $\log(2/h)\ll\log X$. Substituting
+$h=1/K$ and $X=K(\log K)^2\log\log K$ gives $O(1/\log\log K)$. Since
+$h\le1<\pi/2$ and we include all four associates, a full-circle arc is
+empty exactly when its projection is empty. Projection preserves
+normalised uniform measure.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{Al}
+L. Alp\"oge with Anthropic's Claude,
+\href{https://alpo.ge/remark.pdf}{Announcement of a proof of the Riemann hypothesis},
+20 November 2026. See also the
+\href{https://github.com/nasqret/riemann-rev}{verification record for the Lean proof}.
+
+\bibitem{An}
+N. C. Ankeny, \href{https://doi.org/10.2307/2372233}{Representations of primes by quadratic forms},
+\emph{Amer. J. Math.} \textbf{74} (1952), 913--919.
+
+\bibitem{HL}
+G. Harman and P. Lewis,
+\href{https://doi.org/10.1112/S0025579300014388}{Gaussian primes in narrow sectors},
+\emph{Mathematika} \textbf{48} (2001), 119--135.
+
+\bibitem{Ku}
+J. P. Kubilius, On a problem in the $n$-dimensional analytic theory
+of numbers, \emph{Vilniaus Valst. Univ. Mokslo Darbai, Mat. Fiz.
+Chem. Mokslu Ser.} \textbf{4} (1955), 5--43 (Lithuanian).
+
+\bibitem{KK}
+A. Kumar and M. Kuwata, Elliptic K3 surfaces associated with the
+product of two elliptic curves: Mordell--Weil lattices and their
+fields of definition, \href{https://arxiv.org/abs/1409.2931}{arXiv:1409.2931}.
+
+\bibitem{FRO}
+Lean FRO and Mathlib Initiative,
+\href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{Lean verification of the Riemann Hypothesis},
+21 November 2026.
+
+\bibitem{ERH}
+OpenAI, \href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{The extended Riemann hypothesis for Dedekind zeta functions},
+11 December 2026, family~384~(\href{https://github.com/openai/math/blob/main/lean/docs/384.md}{Lean scope}).
+
+\bibitem{SP}
+OpenAI, \href{https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf}{The Riemann hypothesis for elliptic curves over $\Q$ and their symmetric powers},
+19 December 2026, family~386~(\href{https://github.com/openai/math/blob/main/lean/docs/386.md}{Lean scope}).
+
+\bibitem{PS}
+O. Parzanchevski and P. Sarnak,
+\href{https://doi.org/10.1016/j.aim.2017.06.022}{Super-Golden-Gates for $\mathrm{PU}(2)$},
+\emph{Adv. Math.} \textbf{327} (2018), 869--901.
+\href{https://arxiv.org/abs/1704.02106}{arXiv:1704.02106}.
+
+\bibitem{RS}
+K. Rubin and A. Silverberg, Point counting on reductions of CM
+elliptic curves, \href{https://arxiv.org/abs/0706.3711v4}{arXiv:0706.3711v4}.
+
+\bibitem{RW}
+Z. Rudnick and E. Waxman, Angles of Gaussian primes,
+\href{https://arxiv.org/abs/1705.07498v2}{arXiv:1705.07498v2}.
+
+\bibitem{Se}
+L. Sernau, \href{https://github.com/lsernau/grh-lean}{GRH for Dirichlet $L$-functions, in Lean 4},
+Anthropic, 2026.
+\end{thebibliography}
+\end{document}
