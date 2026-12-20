@@ -1,6 +1,6 @@
 # Primes of the form p = a² + b² with b ≪ log p
 
-Julius Chandler, XTT · [Paper source](paper.tex) · Paper (link to be added)
+Julius Chandler, XTT · [Paper source](paper.tex) · Paper ([doi:10.5281/zenodo.25444946](https://doi.org/10.5281/zenodo.25444946))
 
 For some absolute C > 0 and all sufficiently large X, the number of
 primes p in (X, 2X] with p = a² + b² and 1 ≤ b ≤ C log p is of order

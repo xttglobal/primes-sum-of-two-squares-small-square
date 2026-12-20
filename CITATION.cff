@@ -16,3 +16,14 @@ keywords:
   - "Hecke characters"
   - "complex multiplication"
   - "binary quadratic forms"
+preferred-citation:
+  type: unpublished
+  title: "Primes of the form p = a² + b² with b ≪ log p"
+  authors:
+    - given-names: Julius
+      family-names: Chandler
+      affiliation: XTT
+      orcid: "https://orcid.org/0009-0002-4023-0380"
+  doi: "10.5281/zenodo.25444946"
+  url: "https://doi.org/10.5281/zenodo.25444946"
+  year: 2026
